@@ -33,7 +33,7 @@ function App() {
   const fetchContactsList = async (authToken) => {
     try {
       const config = { headers: { Authorization: `Bearer ${authToken}` } };
-      const response = await axios.get("http://localhost:3001/api/chat", config);
+      const response = await axios.get("https://echo-backend-uoxs.onrender.com/api/chat", config);
       setContacts(response.data);
       const dbUnreadCounts = {};
       response.data.forEach(chat => {
@@ -68,7 +68,7 @@ function App() {
         const config = { headers: { Authorization: `Bearer ${savedToken}` } };
         
         // UPDATED: Ask for page 1 and use the new .then() structure
-        axios.get(`http://localhost:3001/api/message/${savedActiveChat}?page=1&limit=20`, config)
+        axios.get(`https://echo-backend-uoxs.onrender.com/api/message/${savedActiveChat}?page=1&limit=20`, config)
           .then(res => {
             setMessageList(res.data.messages);
             setHasMoreMessages(res.data.hasMore);
@@ -117,7 +117,7 @@ function App() {
     const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
     const loadingToast = toast.loading("Processing...");
     try {
-      const response = await axios.post(`http://localhost:3001${endpoint}`, { username: userId, password: userPassword });
+      const response = await axios.post(`https://echo-backend-uoxs.onrender.com${endpoint}`, { username: userId, password: userPassword });
       localStorage.setItem("chat_token", response.data.token);
       localStorage.setItem("chat_user", userId);
       setToken(response.data.token);
@@ -149,13 +149,13 @@ function App() {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const historyResponse = await axios.get(`http://localhost:3001/api/message/${chatId}?page=1&limit=20`, config);
+      const historyResponse = await axios.get(`https://echo-backend-uoxs.onrender.com/api/message/${chatId}?page=1&limit=20`, config);
       setMessageList(historyResponse.data.messages);
       setHasMoreMessages(historyResponse.data.hasMore);
       setPage(2);
 
       setUnreadCounts((prev) => { const newCounts = { ...prev }; delete newCounts[chatId]; return newCounts; });
-      await axios.put(`http://localhost:3001/api/message/mark-read/${chatId}`, {}, config);
+      await axios.put(`https://echo-backend-uoxs.onrender.com/api/message/mark-read/${chatId}`, {}, config);
     } catch (error) {
       toast.error("Failed to load message history.");
     }
@@ -167,7 +167,7 @@ function App() {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const response = await axios.post("http://localhost:3001/api/chat/access", { currentUserId, targetUserId: newUserId }, config);
+      const response = await axios.post("https://echo-backend-uoxs.onrender.com/api/chat/access", { currentUserId, targetUserId: newUserId }, config);
       const hiddenRoomId = response.data._id; 
       
       handleOpenChat(hiddenRoomId, newUserId);
@@ -186,7 +186,7 @@ function App() {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.post("http://localhost:3001/api/message", messageData, config);
+      await axios.post("https://echo-backend-uoxs.onrender.com/api/message", messageData, config);
     } catch (error) {
       toast.error("Failed to save message.");
     }
@@ -203,7 +203,7 @@ function App() {
       const config = { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } };
       
       // 2. Upload to backend -> Cloudinary
-      const uploadResponse = await axios.post("http://localhost:3001/api/upload", formData, config);
+      const uploadResponse = await axios.post("https://echo-backend-uoxs.onrender.com/api/upload", formData, config);
       const secureImageUrl = uploadResponse.data.imageUrl;
 
       // 3. Construct the message object with the new URL
@@ -221,7 +221,7 @@ function App() {
 
       // 5. Save to MongoDB
       const dbConfig = { headers: { Authorization: `Bearer ${token}` } };
-      await axios.post("http://localhost:3001/api/message", messageData, dbConfig);
+      await axios.post("https://echo-backend-uoxs.onrender.com/api/message", messageData, dbConfig);
       
       toast.success("Image sent!", { id: loadingToast });
     } catch (error) {
@@ -236,7 +236,7 @@ function App() {
 
     try {
       const config = { headers: { Authorization: `Bearer ${token}` } };
-      const response = await axios.get(`http://localhost:3001/api/message/${activeChatId}?page=${page}&limit=20`, config);
+      const response = await axios.get(`https://echo-backend-uoxs.onrender.com/api/message/${activeChatId}?page=${page}&limit=20`, config);
 
       // Prepend older messages to the top of the array
       setMessageList(prev => [...response.data.messages, ...prev]);
