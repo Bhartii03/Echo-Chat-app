@@ -30,7 +30,7 @@ app.use('/api/upload', uploadRoutes);
 // Socket.io Setup
 const server = http.createServer(app);
 const io = new Server(server, {
-  cors: { origin: "http://localhost:5173", methods: ["GET", "POST"] }
+  cors: { origin: ["http://localhost:5173", "https://echo-chat-app-beta.vercel.app"], methods: ["GET", "POST"] }
 });
 
 const onlineUsers = new Map();
