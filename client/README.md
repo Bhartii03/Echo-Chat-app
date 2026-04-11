@@ -35,7 +35,7 @@ Make sure you have [Node.js](https://nodejs.org/) installed, as well as accounts
 ````bash
 git clone [https://github.com/Bhartii03/Echo-Chat-app.git](https://github.com/Bhartii03/Echo-Chat-app.git)
 cd echo-chat
-
+````
 
 
 ### 2. Set up the Backend
@@ -43,6 +43,7 @@ Navigate to the server directory, install dependencies, and create your environm
 ````bash
 cd server
 npm install
+````
 
 Create a .env file inside the server directory and add the following:
 ````bash
@@ -51,20 +52,24 @@ JWT_SECRET=your_super_secret_jwt_key
 CLOUDINARY_CLOUD_NAME=your_cloudinary_name
 CLOUDINARY_API_KEY=your_cloudinary_api_key
 CLOUDINARY_API_SECRET=your_cloudinary_api_secret
+````
 
 Start the backend server:
 ````bash
 npm start
+````
 
 ### 3. Set up the Frontend
 Open a new terminal, navigate to the client directory, and install dependencies.
 ````bash
 cd client
 npm install
+````
 
 Start the React development server:
 ````bash
 npm run dev
+````
 
 🗺️ Roadmap / Future Enhancements
 [ ] Group Chats: Upgrading the database schema from 1-to-1 relationships to Many-to-Many.
