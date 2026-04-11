@@ -7,7 +7,7 @@ import Sidebar from './components/Sidebar';
 import ChatArea from './components/ChatArea';
 import './App.css'; 
 
-const socket = io.connect("http://localhost:3001");
+const socket = io.connect("https://echo-backend-uoxs.onrender.com");
 
 function App() {
   const [currentUserId, setCurrentUserId] = useState("");
