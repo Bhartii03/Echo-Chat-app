@@ -71,10 +71,10 @@ Start the React development server:
 npm run dev
 ````
 
-🗺️ Roadmap / Future Enhancements
-[ ] Group Chats: Upgrading the database schema from 1-to-1 relationships to Many-to-Many.
+##🗺️ Roadmap / Future Enhancements
+[ ] **Group Chats:** Upgrading the database schema from 1-to-1 relationships to Many-to-Many.
 
-[ ] Read Receipts: Double-tick indicators utilizing Socket.io acknowledgments.
+[ ] **Read Receipts:** Double-tick indicators utilizing Socket.io acknowledgments.
 
-[ ] Redis Pub/Sub: Implementing horizontal scaling to allow multiple Node.js instances to share Socket.io state.
-````
+[ ] **Redis Pub/Sub:** Implementing horizontal scaling to allow multiple Node.js instances to share Socket.io state.
+
