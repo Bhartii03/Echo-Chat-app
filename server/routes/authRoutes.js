@@ -1,11 +1,11 @@
 const express = require('express');
 const router = express.Router();
-const bcrypt = require('bcryptjs'); // Using bcryptjs to prevent Windows installation errors
+const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
 require('dotenv').config();
 
-// Register New User
+
 router.post('/register', async (req, res) => {
   const { username, password } = req.body;
   try {
@@ -24,7 +24,7 @@ router.post('/register', async (req, res) => {
   }
 });
 
-// Login Existing User
+
 router.post('/login', async (req, res) => {
   const { username, password } = req.body;
   try {

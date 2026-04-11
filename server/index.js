@@ -16,18 +16,15 @@ const app = express();
 app.use(cors());
 app.use(express.json()); 
 
-// Connect to MongoDB
 mongoose.connect(process.env.MONGO_URI)
   .then(() => console.log('📦 Connected to MongoDB Successfully!'))
   .catch((err) => console.error('❌ MongoDB connection error:', err));
 
-// Mount REST Routes
 app.use('/api/auth', authRoutes);
 app.use('/api/chat', chatRoutes); 
 app.use('/api/message', messageRoutes); 
 app.use('/api/upload', uploadRoutes);
 
-// Socket.io Setup
 const server = http.createServer(app);
 const io = new Server(server, {
   cors: { origin: ["http://localhost:5173", "https://echo-chat-app-beta.vercel.app"], methods: ["GET", "POST"] }
@@ -38,10 +35,8 @@ const onlineUsers = new Map();
 io.on('connection', (socket) => {
   console.log(`🟢 Socket Connected: ${socket.id}`);
 
-  // When a user logs in or refreshes, they tell the server who they are
   socket.on('user_login', (userId) => {
     onlineUsers.set(userId, socket.id);
-    // Broadcast the updated list of online user IDs to everyone
     io.emit('update_online_users', Array.from(onlineUsers.keys()));
   });
 
@@ -54,7 +49,6 @@ io.on('connection', (socket) => {
   });
 
   socket.on('disconnect', () => {
-    // Find which user disconnected and remove them from the Map
     let disconnectedUser = null;
     for (let [userId, socketId] of onlineUsers.entries()) {
       if (socketId === socket.id) {
@@ -63,14 +57,12 @@ io.on('connection', (socket) => {
         break;
       }
     }
-    // Tell everyone else to update their online list
     if (disconnectedUser) {
       io.emit('update_online_users', Array.from(onlineUsers.keys()));
     }
   });
 
   socket.on('typing', (data) => {
-    // Tell everyone in the room (except the sender) who is typing
     socket.to(data.room).emit('display_typing', data.username);
   });
 

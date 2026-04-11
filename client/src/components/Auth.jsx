@@ -1,4 +1,3 @@
-// client/src/components/Auth.jsx
 import { useState } from 'react';
 import EchoLogo from './EchoLogo';
 

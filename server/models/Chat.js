@@ -5,6 +5,6 @@ const chatSchema = new mongoose.Schema({
   latestMessage: { type: mongoose.Schema.Types.ObjectId, ref: 'Message' }
 }, { timestamps: true });
 
-chatSchema.index({ participants: 1 }); // Performance optimization
+chatSchema.index({ participants: 1 });
 
 module.exports = mongoose.model('Chat', chatSchema);

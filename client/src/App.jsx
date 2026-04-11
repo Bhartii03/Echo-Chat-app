@@ -29,7 +29,6 @@ function App() {
   const contactsRef = useRef([]); 
   useEffect(() => { contactsRef.current = contacts; }, [contacts]);
 
-  // --- API Helpers ---
   const fetchContactsList = async (authToken) => {
     try {
       const config = { headers: { Authorization: `Bearer ${authToken}` } };
@@ -45,7 +44,6 @@ function App() {
     }
   };
 
-  // --- Auto-Login ---
   useEffect(() => {
     const savedToken = localStorage.getItem("chat_token");
     const savedUserId = localStorage.getItem("chat_user");
@@ -67,7 +65,6 @@ function App() {
         
         const config = { headers: { Authorization: `Bearer ${savedToken}` } };
         
-        // UPDATED: Ask for page 1 and use the new .then() structure
         axios.get(`https://echo-backend-uoxs.onrender.com/api/message/${savedActiveChat}?page=1&limit=20`, config)
           .then(res => {
             setMessageList(res.data.messages);
@@ -79,7 +76,6 @@ function App() {
     }
   }, []);
 
-  // --- Sockets ---
   useEffect(() => {
     const receiveMessageHandler = (data) => {
       if (data.room === activeChatId) {
@@ -112,7 +108,6 @@ function App() {
     };
   }, [activeChatId]); 
 
-  // --- Auth Actions ---
   const handleAuth = async (userId, userPassword, isLogin) => {
     const endpoint = isLogin ? "/api/auth/login" : "/api/auth/register";
     const loadingToast = toast.loading("Processing...");
@@ -139,7 +134,6 @@ function App() {
     toast.success("Logged out successfully");
   };
 
-  // --- Chat Actions ---
   const handleOpenChat = async (chatId, otherUserName) => {
     setTargetUserId(otherUserName);
     setActiveChatId(chatId);
@@ -196,30 +190,27 @@ function App() {
     const loadingToast = toast.loading("Uploading image...");
     
     try {
-      // 1. Prepare the file for the backend (Multipart Form Data)
       const formData = new FormData();
-      formData.append("image", imageFile); // 'image' MUST match the name in your backend multer setup
+      formData.append("image", imageFile);
 
       const config = { headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'multipart/form-data' } };
       
-      // 2. Upload to backend -> Cloudinary
       const uploadResponse = await axios.post("https://echo-backend-uoxs.onrender.com/api/upload", formData, config);
       const secureImageUrl = uploadResponse.data.imageUrl;
 
-      // 3. Construct the message object with the new URL
       const messageData = { 
         room: activeChatId, 
         sender: currentUserId, 
-        content: "📸 Image", // Fallback text
-        imageUrl: secureImageUrl, // The Cloudinary link!
+        content: "📸 Image", 
+        imageUrl: secureImageUrl, 
         time: new Date().toISOString() 
       };
 
-      // 4. Update UI and broadcast via Socket
+      
       socket.emit("send_message", messageData);
       setMessageList((list) => [...list, messageData]);
 
-      // 5. Save to MongoDB
+      
       const dbConfig = { headers: { Authorization: `Bearer ${token}` } };
       await axios.post("https://echo-backend-uoxs.onrender.com/api/message", messageData, dbConfig);
       
@@ -230,7 +221,6 @@ function App() {
     }
   };
 
-  // --- Infinite Scroll Fetcher ---
   const handleLoadMoreMessages = async () => {
     if (!hasMoreMessages || !activeChatId) return;
 
@@ -238,7 +228,6 @@ function App() {
       const config = { headers: { Authorization: `Bearer ${token}` } };
       const response = await axios.get(`https://echo-backend-uoxs.onrender.com/api/message/${activeChatId}?page=${page}&limit=20`, config);
 
-      // Prepend older messages to the top of the array
       setMessageList(prev => [...response.data.messages, ...prev]);
       setHasMoreMessages(response.data.hasMore);
       setPage(prev => prev + 1);
@@ -266,7 +255,6 @@ function App() {
               onTyping={() => socket.emit("typing", { room: activeChatId, username: currentUserId })}
               onStopTyping={() => socket.emit("stop_typing", activeChatId)}
               
-              // NEW PROPS
               hasMoreMessages={hasMoreMessages}
               onLoadMore={handleLoadMoreMessages}
               onSendImage={handleSendImage}

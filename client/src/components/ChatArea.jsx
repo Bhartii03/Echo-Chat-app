@@ -1,8 +1,6 @@
-// client/src/components/ChatArea.jsx
 import { useState, useRef, useEffect } from 'react';
 import EchoLogo from './EchoLogo';
 
-// Helper function to format timestamps nicely
 const formatTimeAgo = (dateInput) => {
   if (!dateInput) return "";
   const date = new Date(dateInput);
@@ -88,12 +86,12 @@ const ChatArea = ({ activeChatId, targetUserId, currentUserId, messageList, typi
   }
 
   const handleScroll = (e) => {
-    // If the user hits the very top (scrollTop === 0)
+    
     if (e.target.scrollTop === 0 && hasMoreMessages) {
       const scrollContainer = e.target;
       const previousScrollHeight = scrollContainer.scrollHeight;
 
-      // Trigger the fetch in App.jsx
+      
       onLoadMore().then(() => {
         setTimeout(() => {
           scrollContainer.scrollTop = scrollContainer.scrollHeight - previousScrollHeight;
@@ -109,7 +107,6 @@ const ChatArea = ({ activeChatId, targetUserId, currentUserId, messageList, typi
       </div>
 
       <div className="messages-area" onScroll={handleScroll}>
-        {/* NEW: Top Indicator */}
         {!hasMoreMessages ? (
           <div style={{ textAlign: 'center', color: '#9CA3AF', fontSize: '12px', margin: '10px 0' }}>
             This is the beginning of your conversation.
@@ -156,7 +153,6 @@ const ChatArea = ({ activeChatId, targetUserId, currentUserId, messageList, typi
         <div ref={messagesEndRef} /> 
       </div>
 
-      {/* NEW: Image Preview Box (shows up above input when a file is picked) */}
       {previewUrl && (
         <div style={{ padding: '10px 16px', backgroundColor: '#F3F4F6', borderTop: '1px solid #E5E7EB', display: 'flex', alignItems: 'center', gap: '10px' }}>
           <img src={previewUrl} alt="Preview" style={{ height: '60px', borderRadius: '8px' }} />
@@ -166,12 +162,11 @@ const ChatArea = ({ activeChatId, targetUserId, currentUserId, messageList, typi
         </div>
       )}
 
-      {/* The main input bar */}
+      
       <div className="input-area" style={{ display: previewUrl ? 'none' : 'flex' }}>
-        {/* Hidden File Input */}
+        
         <input type="file" accept="image/*" ref={fileInputRef} onChange={handleFileSelect} style={{ display: 'none' }} />
         
-        {/* Paperclip Button */}
         <button 
           onClick={() => fileInputRef.current?.click()} 
           style={{ background: 'none', border: 'none', cursor: 'pointer', padding: '0 10px', color: '#6B7280' }}

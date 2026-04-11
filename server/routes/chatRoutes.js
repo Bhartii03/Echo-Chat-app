@@ -40,27 +40,24 @@ router.post('/access', protect, async (req, res) => {
 });
 
 
-// Route: GET /api/chat
 router.get('/', protect, async (req, res) => {
   try {
-    // 1. Add .lean() to the query! This returns pure JavaScript objects,
-    // allowing us to safely attach new variables without Express stripping them.
+    
     const chats = await Chat.find({
       participants: { $elemMatch: { $eq: req.user.id } }
     })
     .populate('participants', '-password')
     .sort({ updatedAt: -1 })
-    .lean(); // <--- THE CRITICAL ADDITION
+    .lean();
 
-    // 2. Loop through every chat and count the unread messages
+  
     const chatsWithUnreadCounts = await Promise.all(chats.map(async (chat) => {
       const unreadCount = await Message.countDocuments({
         chatId: chat._id,
-        sender: { $ne: req.user.id }, // Messages NOT sent by me
-        isRead: false                 // That are marked unread
+        sender: { $ne: req.user.id }, 
+        isRead: false                 
       });
       
-      // 3. Safely attach the count directly to the object
       chat.unreadCount = unreadCount;
       return chat;
     }));

@@ -1,4 +1,3 @@
-// client/src/components/Sidebar.jsx
 import { useState } from 'react';
 import EchoLogo from './EchoLogo';
 
